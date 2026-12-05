@@ -238,11 +238,20 @@ def draw_icon(cv, kind, x, y, s):
     """Draw a pictogram inside a box of side s at (x, y)."""
     cx, cy = x + s // 2, y + s // 2
     if kind == "flags":
-        cv.line(x + 14, y + 12, x + 14, y + s - 12, INK, 3)
-        cv.line(x + s - 14, y + 12, x + s - 14, y + s - 12, INK, 3)
-        cv.fill_rect(x + 16, y + 12, 22, 14, RED)
-        cv.fill_rect(x + s - 38, y + 12, 22, 14, INK)
-        cv.line(x + 16, y + 30, x + s - 16, y + 30, INK, 3)
+        # Two crossed flagpoles with swallowtail flags flying outward.
+        cv.line(x + 20, y + 62, x + 34, y + 14, INK, 3)
+        cv.line(x + 56, y + 62, x + 42, y + 14, INK, 3)
+        cv.fill_rect(x + 32, y + 12, 4, 4, INK)
+        cv.fill_rect(x + 40, y + 12, 4, 4, INK)
+        # Red flag on the left pole, flying left.
+        for dy in range(16):
+            cut = max(0, 8 - abs(dy - 8))
+            cv.fill_rect(x + 10 + cut, y + 14 + dy, 24 - cut, 1, RED)
+        # Ink flag on the right pole, flying right.
+        for dy in range(16):
+            cut = max(0, 8 - abs(dy - 8))
+            cv.fill_rect(x + 42, y + 14 + dy, 24 - cut, 1, INK)
+        cv.hline(x + 14, y + 62, 48, INK, 3)
     elif kind == "pin":
         cv.circle(cx, cy - 8, 16, RED, 3)
         cv.fill_rect(cx - 3, cy - 11, 6, 6, RED)
